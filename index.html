@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Tasks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 20px;
+      /* height: 100%;
+      overflow: hidden; */
+    }
+    h2 {
+      color: #333;
+      border-bottom: 2px solid #555;
+      padding-bottom: 5px;
+    }
+    div {
+      background: #fff;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, button {
+      margin-top: 5px;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .result {
+      color: #003366;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1><center>JavaScript Programs</center></h1>
+
+  <!-- 1. Validate Email -->
+  <div>
+    <h2>1. Validate User Input (Email)</h2>
+    <input type="text" id="emailInput" placeholder="Enter your email">
+    <button onclick="validateEmail()">Validate</button>
+    <label class="result" id="emailResult"></label>
+  </div>
+
+  <!-- 2. Grade Calculator -->
+  <div>
+    <h2>2. Grade Calculator</h2>
+    <input type="number" id="scoreInput" placeholder="Enter your score">
+    <button onclick="calculateGrade()">Calculate Grade</button>
+    <label class="result" id="gradeResult"></label>
+  </div>
+
+  <!-- 3. Login Validator -->
+  <div>
+    <h2>3. Login Validator</h2>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="validateLogin()">Login</button>
+    <label class="result" id="loginResult"></label>
+  </div>
+
+  <!-- 4. Age Validator -->
+  <div>
+    <h2>4. Age Validator</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age">
+    <button onclick="validateAge()">Check Voting Eligibility</button>
+    <label class="result" id="ageResult"></label>
+  </div>
+
+  <!-- 5. Discount Calculator -->
+  <div>
+    <h2>5. Discount Calculator</h2>
+    <input type="number" id="purchaseAmount" placeholder="Enter purchase amount">
+    <button onclick="calculateDiscount()">Calculate Discount</button>
+    <label class="result" id="discountResult"></label>
+  </div>
+
+  <script>
+    // 1. Email Validation
+    function validateEmail() {
+      const email = document.getElementById("emailInput").value;
+      const result = document.getElementById("emailResult");
+      const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (email.match(pattern)) {
+        result.style.color = "green";
+        result.innerText = "Valid Email Address!";
+      } else {
+        result.style.color = "red";
+        result.innerText = "Invalid Email Address!";
+      }
+    }
+
+    // 2. Grade Calculator
+    function calculateGrade() {
+      const score = parseInt(document.getElementById("scoreInput").value);
+      const result = document.getElementById("gradeResult");
+      let grade = "";
+
+      if (isNaN(score) || score < 0 || score > 100) {
+        result.style.color = "red";
+        result.innerText = "Please enter a valid score (0–100)";
+        return;
+      }
+
+      if (score >= 90) grade = "A";
+      else if (score >= 80) grade = "B";
+      else if (score >= 70) grade = "C";
+      else if (score >= 60) grade = "D";
+      else grade = "F";
+
+      result.style.color = "green";
+      result.innerText = `Grade: ${grade}`;
+    }
+
+    // 3. Login Validator
+    function validateLogin() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const result = document.getElementById("loginResult");
+
+      const validUser = "admin";
+      const validPass = "1234";
+
+      if (user === validUser && pass === validPass) {
+        result.style.color = "green";
+        result.innerText = "Login Successful! Redirecting...";
+        setTimeout(() => {
+          window.location.href = "https://www.google.com"; // Example redirect
+        }, 1500);
+      } else {
+        result.style.color = "red";
+        result.innerText = "Invalid Username or Password!";
+      }
+    }
+
+    // 4. Age Validator
+    function validateAge() {
+      const age = parseInt(document.getElementById("ageInput").value);
+      const result = document.getElementById("ageResult");
+
+      if (isNaN(age) || age <= 0) {
+        result.style.color = "red";
+        result.innerText = "Please enter a valid age.";
+        return;
+      }
+
+      if (age >= 18) {
+        result.style.color = "green";
+        result.innerText = "You are eligible to vote!";
+      } else {
+        result.style.color = "red";
+        result.innerText = "You are not eligible to vote.";
+      }
+    }
+
+    // 5. Discount Calculator
+    function calculateDiscount() {
+      const amount = parseFloat(document.getElementById("purchaseAmount").value);
+      const result = document.getElementById("discountResult");
+
+      if (isNaN(amount) || amount <= 0) {
+        result.style.color = "red";
+        result.innerText = "Please enter a valid amount.";
+        return;
+      }
+
+      let discount = 0;
+      if (amount > 1000) discount = amount * 0.10;
+      else if (amount >= 500) discount = amount * 0.05;
+
+      const finalPrice = amount - discount;
+      result.style.color = "green";
+      result.innerText = `Discount: ₹${discount.toFixed(2)}, Final Price: ₹${finalPrice.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>
